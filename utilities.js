@@ -1656,14 +1656,19 @@ function submissionWindow() {
 				// Look at the "select" and "species" column cells in this row of the table
 				Class = Cell.getAttribute('class').split(' ')[0];
 				switch (Class) {
-					case "select":
-						let inputTag = Cell.getElementsByTagName('input')[0];
-						OBS = inputTag.value;	// The "select" cell has the OBS value
-						OBSlist.push(OBS);
-						break;
 					case "species":
 						let anchorTag = Cell.querySelector('a');
 						lookup[OBS] = anchorTag.textContent.trim();	// Insert the species name into the OBS lookup table
+						break;
+					case "details":
+						let detailsAlist = Cell.querySelectorAll('a');
+						let anchor = detailsAlist[1];
+						let href = anchor.getAttribute('href');
+						if (href.includes('reviewObs.htm')) {
+							let urlParts = href.split('=');
+							OBS = urlParts[urlParts.length - 1];
+							OBSlist.push(OBS);
+						}
 						break;
 					default:
 				}
